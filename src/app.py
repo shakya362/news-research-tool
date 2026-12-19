@@ -1,9 +1,8 @@
-"""V2.1 dark Streamlit equity research dashboard."""
+"""V2.1 dark Streamlit News research dashboard."""
 from datetime import date, timedelta
 import streamlit as st
 import pandas as pd
 
-from auth import require_login
 from services.ai_service import generate_research_summary
 from services.sentiment_service import analyze_sentiment
 from services.news_service import fetch_news, normalize_articles
@@ -19,13 +18,13 @@ from database.history_store import (
 
 settings = load_settings()
 st.set_page_config(
-    page_title="Equity Research Intelligence",
+    page_title="News Research Tool",
     page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 apply_dark_theme()
-require_login()
+# Public dashboard: authentication intentionally disabled.
 init_db()
 
 if "articles" not in st.session_state:
